@@ -8,7 +8,16 @@
 pip install selenium webdriver-manager
 
 ## How to Run
-python signup_automation_script.py
+python sign_automation.py
+
+The uploaded document path defaults to a Windows path and can be overridden with
+the `SIGNUP_DOCUMENT_PATH` environment variable.
+
+## Tests
+Unit tests exercise the flow against a fake WebDriver, so no browser is needed:
+
+    pip install -r ../requirements-dev.txt
+    python -m pytest --cov=SignIn_Automation --cov-report=term-missing
 
 ## Test Data Used
 - Email: swetaniroula123+testX@gmail.com
