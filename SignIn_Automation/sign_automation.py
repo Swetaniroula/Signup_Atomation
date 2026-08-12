@@ -4,7 +4,33 @@ from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from webdriver_manager.chrome import ChromeDriverManager
+from dotenv import load_dotenv
+import os
+import sys
 import time
+
+load_dotenv()
+
+
+def required_env(name):
+    value = os.environ.get(name, "").strip()
+    if not value:
+        sys.exit(
+            f"Missing required environment variable {name}. "
+            "Copy .env.example to .env and fill in the test account values."
+        )
+    return value
+
+
+BASE_URL = os.environ.get("SIGNUP_BASE_URL", "https://authorized-partner.vercel.app/")
+SIGNUP_EMAIL = required_env("SIGNUP_EMAIL")
+SIGNUP_PASSWORD = required_env("SIGNUP_PASSWORD")
+SIGNUP_PHONE = required_env("SIGNUP_PHONE")
+AGENCY_EMAIL = os.environ.get("AGENCY_EMAIL", "").strip() or SIGNUP_EMAIL
+UPLOAD_FILE_PATH = required_env("UPLOAD_FILE_PATH")
+
+if not os.path.isfile(UPLOAD_FILE_PATH):
+    sys.exit(f"UPLOAD_FILE_PATH does not point to an existing file: {UPLOAD_FILE_PATH}")
 
 # Setup
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
@@ -12,7 +38,7 @@ driver.maximize_window()
 wait = WebDriverWait(driver, 30)
 
 # Open the website
-driver.get("https://authorized-partner.vercel.app/")
+driver.get(BASE_URL)
 time.sleep(3)
 
 # Click Get Started
@@ -35,13 +61,13 @@ wait.until(EC.presence_of_element_located((By.ID, "_r_0_-form-item"))).send_keys
 time.sleep(0.5)
 driver.find_element(By.ID, "_r_1_-form-item").send_keys("User")
 time.sleep(0.5)
-driver.find_element(By.ID, "_r_2_-form-item").send_keys("swetaniroula123+test101@gmail.com")
+driver.find_element(By.ID, "_r_2_-form-item").send_keys(SIGNUP_EMAIL)
 time.sleep(0.5)
-driver.find_element(By.ID, "_r_4_-form-item").send_keys("9822225555")
+driver.find_element(By.ID, "_r_4_-form-item").send_keys(SIGNUP_PHONE)
 time.sleep(0.5)
-driver.find_element(By.XPATH, "//input[@name='password']").send_keys("Test@1234")
+driver.find_element(By.XPATH, "//input[@name='password']").send_keys(SIGNUP_PASSWORD)
 time.sleep(0.5)
-driver.find_element(By.XPATH, "//input[@name='confirmPassword']").send_keys("Test@1234")
+driver.find_element(By.XPATH, "//input[@name='confirmPassword']").send_keys(SIGNUP_PASSWORD)
 time.sleep(1)
 
 # Click Next to proceed
@@ -50,8 +76,11 @@ next_btn.click()
 time.sleep(5)
 
 # OTP verification
-print("OTP has been sent to your email: swetaniroula123+test67@gmail.com")
+print(f"OTP has been sent to your email: {SIGNUP_EMAIL}")
 otp_code = input("Enter the 6-digit OTP: ").strip()
+if not (len(otp_code) == 6 and otp_code.isdigit()):
+    driver.quit()
+    sys.exit("Invalid OTP: expected exactly 6 digits.")
 time.sleep(2)
 
 # Enter OTP - try individual boxes first, then a single field
@@ -108,7 +137,7 @@ time.sleep(0.5)
 
 agency_email = driver.find_element(By.XPATH, "//input[@placeholder='Enter Your Agency Email Address']")
 agency_email.click()
-agency_email.send_keys("swetaniroula123+test69@gmail.com")
+agency_email.send_keys(AGENCY_EMAIL)
 time.sleep(0.5)
 
 agency_website = driver.find_element(By.XPATH, "//input[@placeholder='Enter Your Agency Website']")
@@ -277,7 +306,7 @@ time.sleep(1)
 
 # Upload document
 file_input = driver.find_element(By.XPATH, "//input[@type='file']")
-file_input.send_keys(r"C:\Users\sweta\Downloads\test_document.pdf")
+file_input.send_keys(UPLOAD_FILE_PATH)
 time.sleep(2)
 
 # Submit form

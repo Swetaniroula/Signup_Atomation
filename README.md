@@ -3,21 +3,22 @@ Signup Automation Script
 Prerequisites
 Python 3.8+
 Google Chrome browser
+
 Installation
-pip install selenium webdriver-manager
+pip install -r requirements.txt
+
+Configuration
+Copy .env.example to .env and fill in SIGNUP_EMAIL, SIGNUP_PASSWORD, SIGNUP_PHONE and
+UPLOAD_FILE_PATH. .env is gitignored; credentials must never be committed.
 
 How to Run
-python signup_automation_script.py
+python SignIn_Automation/sign_automation.py
 
-Test Data Used
-Email: swetaniroula123+testX@gmail.com
-Password: Test@1234
-Phone: 9800000000
 Notes
 OTP requires manual input in terminal
 Script automates all other steps fully
+
 Environment
 Python 3.11
 Selenium 4.x
 ChromeDriver (auto-managed)
-Windows 11

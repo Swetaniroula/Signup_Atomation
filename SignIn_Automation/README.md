@@ -5,15 +5,23 @@
 - Google Chrome browser
 
 ## Installation
-pip install selenium webdriver-manager
+pip install -r ../requirements.txt
+
+## Configuration
+Copy `.env.example` (repo root) to `.env` and set the test account values. `.env` is
+gitignored; do not commit credentials or test data to the repository.
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `SIGNUP_BASE_URL` | no | Target site, defaults to the staging URL |
+| `SIGNUP_EMAIL` | yes | Signup email |
+| `SIGNUP_PASSWORD` | yes | Signup password |
+| `SIGNUP_PHONE` | yes | Signup phone number |
+| `AGENCY_EMAIL` | no | Agency email, defaults to `SIGNUP_EMAIL` |
+| `UPLOAD_FILE_PATH` | yes | Absolute path to the document to upload |
 
 ## How to Run
-python signup_automation_script.py
-
-## Test Data Used
-- Email: swetaniroula123+testX@gmail.com
-- Password: Test@1234
-- Phone: 9800000000
+python sign_automation.py
 
 ## Notes
 - OTP requires manual input in terminal
@@ -23,4 +31,3 @@ python signup_automation_script.py
 - Python 3.11
 - Selenium 4.x
 - ChromeDriver (auto-managed)
-- Windows 11
